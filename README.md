@@ -1,42 +1,69 @@
 # 奶蛙爱洗澡 · Milk Frog Bath
 
-一个第一人称 3D 浏览器小游戏。用小水枪给黄色奶蛙冲掉身上的泥点。奶蛙是原创程序化网格，不是平面贴图角色；黄色梨形身材、奶油肚皮、绿眼圈、深色小手脚、眨眼和湿润材质均随 3D 场景渲染。角色外形参考[奶蛙设计页](https://milkyfrog.com/design)及[奶蛙博物馆三视图](https://works.cohub.live/w/157e937b-95da-4c17-add4-f916e37c3574/milk-frog-museum/1980bbadcb26/content/index.html)，模型为本站制作，非官方作品，不包含参考图素材。
+**[▶ 在线试玩](https://ns.bilibili.asia/)** ｜ [English](#english)
 
-## 操作
+在阳光浴室里，拿起小水枪，帮黄黄的奶蛙把身上的泥点冲干净。这是一款第一人称 3D 网页小游戏，打开就能玩，不用安装或登录。电脑支持键鼠，手机和平板支持触控。
+
+## 游玩预览
+
+| 电脑 · 第一人称喷水 | 手机 · 触控游玩 |
+| :---: | :---: |
+| <a href="public/previews/desktop.jpg"><img src="public/previews/desktop.jpg" alt="电脑版第一人称视角：水枪正冲洗黄色奶蛙，顶部显示清洁进度" width="560"></a> | <a href="public/previews/mobile.jpg"><img src="public/previews/mobile.jpg" alt="手机竖屏实机画面：左下是移动摇杆，右下是喷水键" width="220"></a> |
+
+## 怎么玩
+
+瞄准身上的棕色泥点，按住喷水。洗完所有泥点就通关，没有倒计时。
 
 | 设备 | 移动 | 瞄准 | 喷水 |
 | --- | --- | --- | --- |
-| 电脑 | WASD 或方向键 | 鼠标；若浏览器拒绝锁定鼠标，按住左键拖动 | 左键或空格 |
-| 手机/平板 | 左侧虚拟摇杆 | 在场景区域滑动 | 按住右侧喷水按钮 |
-| 标准布局手柄 | 左摇杆 | 右摇杆 | 右扳机或右肩键 |
+| 电脑 | WASD / 方向键 | 鼠标移动；浏览器不锁定鼠标时可按住左键拖动 | 左键 / 空格 |
+| 手机 / 平板 | 左侧摇杆 | 在场景里滑动 | 按住右侧「喷水」 |
+| 标准布局手柄 | 左摇杆 | 右摇杆 | 右扳机 / 右肩键 |
 
-- 电脑版按 **F**、触屏点 **找泥点**，可瞄准泥点；若当前看不到剩余泥点，会移到浴盆另一侧。按 **Esc** 暂停；手柄按 A 开始或继续，B 或 Start 暂停。
-- 有流畅、标准、精细三档。需要 WebGL 2；手机卡顿时切「流畅」。游戏不需要登录，画质偏好仅保存在当前设备。
-- 音效默认关闭，打开后会有水声和通关提示。
+- 找不到最后一处泥点？电脑按 **F**，手机点 **找泥点**。
+- 电脑按 **Esc** 暂停；手柄用 **A** 开始或继续，**B** / **Start** 暂停。
+- 需要支持 **WebGL 2** 的浏览器。设备发热或画面卡顿时，可在右上角把画质切到「流畅」。声音默认关闭。
 
-## 本地开发
+## 本地运行
 
-需要 Node.js 22.18 或更高。
+环境：**Node.js 22.18+**。页面由 Vite 构建，Three.js 渲染。场景、模型、水花和清洁进度都在浏览器端运行，不需要后端、数据库或 API 密钥。
 
-```sh
+```bash
+git clone https://github.com/lin945/milk-frog-bath.git
+cd milk-frog-bath
 npm ci
 npm run dev
-npm test
-npm run build
 ```
 
-使用 `npm run offline` 可生成单文件离线版 `milk-frog-bath.html`。
+| 命令 | 用途 |
+| --- | --- |
+| `npm test` | 运行自动化测试 |
+| `npm run build` | 生成静态文件到 `dist/` |
+| `npm run preview` | 在本地预览生产构建 |
+| `npm run offline` | 生成可本地打开的单文件版 `milk-frog-bath.html` |
+| `npm run deploy:check` | 生成 Cloudflare 部署产物，但不发布 |
 
-## Cloudflare
+如果自己部署，可以用任意静态托管服务发布 `dist/`。
 
-静态文件由 Cloudflare Workers Static Assets 托管，不需要后端或数据库。Worker 名称和生产域名定义在 `cloudflare.config.ts`。
+<details>
+<summary>用 Cloudflare Workers 部署</summary>
 
-```sh
-npm run deploy:check
-npx cf login
-npm run deploy
-```
+1. 修改 `cloudflare.config.ts` 中的 Worker 名称和自定义域名，或移除域名配置并启用 `workersDev`。
+2. 手动部署：运行 `npx cf login`，再运行 `npm run deploy`。
+3. 如需 Git 推送自动部署，在 Cloudflare Workers Builds 连接自己的仓库。仓库根目录使用 `/`，构建命令用 `npm test && npm run build`，部署命令用 `npx cf deploy ./dist`。
 
-启用 Cloudflare 原生推送构建时，给 Cloudflare Workers & Pages GitHub App 授予本仓库访问权限，连接 Worker `milk-frog-bath` 与该仓库的 `main` 分支。根目录为仓库根，使用 Node.js 22.18 或更新版本；Build command 填 `npm test && npm run build`，Deploy command 填 `npx cf deploy ./dist`。将 `ns.bilibili.asia` 配为生产 Custom Domain，推送一个提交并检查 GitHub 构建状态和 Cloudflare 部署记录。
+</details>
 
-不要把 API token、账号密钥或个人设置提交到仓库。源码不包含外部模型、贴图或音频文件；Three.js、Vite、cf 等依赖遵循各自许可证。
+## 反馈与贡献
+
+欢迎开 [Issue](https://github.com/lin945/milk-frog-bath/issues) 报告问题，也欢迎提交 PR。报问题时附上设备、浏览器版本、横竖屏和复现步骤，尤其是触控或 WebGL 问题。提交改动前请跑 `npm test` 和 `npm run build`。
+
+角色外形参考[奶蛙设计资料](https://milkyfrog.com/design)和[奶蛙博物馆](https://works.cohub.live/w/157e937b-95da-4c17-add4-f916e37c3574/milk-frog-museum/1980bbadcb26/content/index.html)的三视图。游戏里的 3D 模型为本项目重新制作，没有打包参考图片或第三方模型。这是非官方同人作品。仓库暂未添加项目许可证；第三方依赖遵循各自许可证。
+
+## English
+
+**[▶ Play online](https://ns.bilibili.asia/)**. Milk Frog Bath is a first-person 3D browser game. Use a toy water blaster to wash the mud off a little yellow frog. No installation or account required. The game UI is in Simplified Chinese.
+
+- **Desktop:** WASD or arrows to move, mouse to aim, left click or **Space** to spray. Press **F** for help finding dirt or **Esc** to pause.
+- **Touch:** use the left joystick to move, drag the scene to aim, and hold the spray button on the right.
+- **Run locally:** Node.js 22.18+, then `npm ci` and `npm run dev`. Run `npm test` and `npm run build` before contributing.

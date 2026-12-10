@@ -4,3 +4,6 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 #guide{position:absolute;top:max(151px,calc(env(safe-area-inset-top) + 138px));left:50%;transform:translateX(-50%);pointer-events:auto;border:1px solid #f4e8b348;background:#19291ee8;border-radius:999px;padding:6px 13px;color:#f5edce;font-size:11px;touch-action:manipulation}#game:not(.touch-on) #guide{display:none}@media(max-height:560px) and (orientation:landscape){#guide{top:125px}}
+
+/* Leave the character's face unobstructed on wider screens. */
+@media(min-width:850px){.progress{left:max(22px,env(safe-area-inset-left));width:min(248px,24vw);transform:none}}
