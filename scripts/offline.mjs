@@ -1,0 +1,15 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const dir=new URL('../.offline-build/',import.meta.url);
+const read=(path)=>readFile(new URL(path.replace(/^\//,''),dir),'utf8');
+let html=await read('index.html');
+const js=html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/);
+const css=html.match(/<link rel="stylesheet" crossorigin href="([^"]+)">/);
+if(!js||!css)throw Error('Offline build is missing its script or stylesheet');
+const icon='data:image/svg+xml;base64,'+Buffer.from(await read('icon.svg')).toString('base64');
+const script=(await read(js[1])).replace(/<\/script/gi,'<\\/script');
+const awaitedCss=await read(css[1]);
+html=html.replace(js[0],'').replace(css[0],()=>'<style>'+awaitedCss+'</style>').replaceAll('/icon.svg',icon);
+const last=html.lastIndexOf('</body>');
+if(last===-1)throw Error('No insertion point for offline script');
+html=html.slice(0,last)+'<script type="module">'+script+'</script>'+html.slice(last);
+await writeFile(new URL('../milk-frog-bath.html',import.meta.url),html);

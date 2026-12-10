@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171f19">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="description" content="在阳光浴室里，用一把小水枪给奶蛙洗个舒服的澡。">
+<title>奶蛙爱洗澡 · Milk Frog Bath</title>
+</head><body>
+<main id="game" aria-label="奶蛙爱洗澡">
+<div id="viewport"></div><div class="vignette"></div>
+<header class="top"><div class="identity"><img class="brand-icon" src="/icon.svg" alt=""><div><b>奶蛙爱洗澡</b><small>MILK FROG BATH</small></div></div>
+<div class="tools"><button id="quality" title="切换画质">画质</button><button id="sound" aria-pressed="false" title="声音">声音关</button><button id="pause" hidden title="暂停">Ⅱ</button></div></header>
+<section id="intro" class="intro">
+<div class="eyebrow"><span></span> 阳光浴室 · 第 01 站</div>
+<h1>奶蛙<br/>爱洗澡<span>。</span></h1>
+<p>奶蛙在外头滚了一身泥。<br/>拿起水枪，把泥点洗干净吧。</p>
+<button id="start" disabled><strong>正在准备浴室…</strong><span>↗</span></button>
+<p id="introHelp" class="intro-help">键鼠 / 触屏 / 手柄</p>
+</section>
+<div class="scene-label" id="sceneLabel"><i></i> <span>黄色奶蛙</span><small>MILKY FROG · FAN GAME</small></div>
+<div id="hud" hidden>
+<div class="progress"><div class="progress-top"><span>清洁进度</span><b id="percent">0%</b></div><progress id="bar" value="0" max="100" aria-label="清洁进度"></progress><small id="hint">瞄准奶蛙身上的棕色泥点</small></div>
+<button id="guide" title="瞄准看得见的泥点">找泥点</button>
+<div class="crosshair" aria-hidden="true"><i></i></div>
+<div class="foot-help" id="footHelp"><b>W A S D</b> 移动 <b>鼠标</b> 瞄准 <b>左键</b> 喷水 <b>Esc</b> 暂停</div>
+<div class="touch" id="touch"><div id="stick"><i></i></div><button id="spray" aria-label="按住喷水">喷水</button></div>
+</div>
+<div class="overlay" id="modal" hidden><section class="dialog"><div class="eyebrow"><span></span><span id="modalLabel">浴室休息中</span></div><h2 id="modalTitle">歇一会儿</h2><p id="modalText">奶蛙在原地等你。</p><button id="resume">继续洗澡 →</button><button id="restart" class="secondary">重新开始</button></section></div>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+</main><script type="module" src="/src/main.js"></script>
+</body></html>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+playwright-report/
+test-results/
+
+.cloudflare/
+.dev.vars*
+
+.offline-build/
+milk-frog-bath.html
